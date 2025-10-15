@@ -1,0 +1,5 @@
+{
+  "name": "Diário de Trades de Cripto Pro",
+  "description": "Uma aplicação pessoal para registrar e acompanhar transações de criptomoedas. Os usuários podem registrar manualmente cada negociação, a estratégia utilizada, resultados e observações, com foco na organização e no desenvolvimento pessoal de trading.",
+  "requestFramePermissions": []
+}
