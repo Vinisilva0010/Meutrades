@@ -37,9 +37,9 @@ export const InstallButton: React.FC = () => {
   return (
     <button
       onClick={handleInstall}
-      className="px-3 py-1 rounded-md bg-purple-600 text-white font-bold hover:bg-purple-500 transition-colors shadow-[0_0_8px_rgba(155,77,255,0.7)]"
+      className="px-2 sm:px-3 py-1 rounded-md bg-purple-600 text-white font-bold hover:bg-purple-500 transition-colors shadow-[0_0_8px_rgba(155,77,255,0.7)] whitespace-nowrap text-[10px] sm:text-xs"
     >
-      📲 Instalar App
+      📲 Instalar
     </button>
   );
 };

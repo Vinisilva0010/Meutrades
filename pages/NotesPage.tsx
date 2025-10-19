@@ -36,11 +36,11 @@ export const NotesPage: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="container mx-auto px-4 py-8 h-full flex flex-col"
+            className="container mx-auto px-3 sm:px-4 py-6 sm:py-8 h-full flex flex-col"
         >
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl font-bold neon-text-purple">Diário do Trader</h1>
-                <div className={`text-sm transition-opacity duration-500 ${isSaving ? 'opacity-100' : 'opacity-0'}`}>
+            <div className="flex justify-between items-center mb-6 sm:mb-8 gap-2">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold neon-text-purple">Diário do Trader</h1>
+                <div className={`text-xs sm:text-sm transition-opacity duration-500 ${isSaving ? 'opacity-100' : 'opacity-0'}`}>
                     <span className="neon-text-blue">Salvando...</span>
                 </div>
             </div>
@@ -50,7 +50,7 @@ export const NotesPage: React.FC = () => {
                     value={notes}
                     onChange={handleChange}
                     placeholder="Escreva seus pensamentos, aprendizados e reflexões..."
-                    className="w-full h-full bg-[#0a0a0f] p-4 rounded-lg text-lg leading-relaxed text-gray-200 resize-none focus:outline-none focus:ring-2 focus:ring-[#00FFFF] font-mono"
+                    className="w-full h-full bg-[#0a0a0f] p-3 sm:p-4 rounded-lg text-base sm:text-lg leading-relaxed text-gray-200 resize-none focus:outline-none focus:ring-2 focus:ring-[#00FFFF] font-mono"
                     style={{ minHeight: '60vh' }}
                 />
             </div>

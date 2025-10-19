@@ -38,9 +38,9 @@ const AnimatedRoutes = () => {
 
     return (
         <AppContext.Provider value={tradeData}>
-             <div className="pt-20 md:pt-16 min-h-screen">
-                 <AnimatePresence mode="wait">
-                    <Routes location={location} key={location.pathname}>
+             <div className="pt-16 min-h-screen pb-16 sm:pb-4">
+                 <AnimatePresence mode="wait" key={location.pathname}>
+                    <Routes location={location}>
                         <Route path="/" element={<DashboardPage />} />
                         <Route path="/new-trade" element={<NewTradePage />} />
                         <Route path="/trades" element={<TradesPage />} />
@@ -56,15 +56,15 @@ const Settings: React.FC = () => {
     const { resetData, appData } = useTrades();
     return (
         <motion.div 
-            className="fixed bottom-4 left-4 p-[2px] rounded-xl bg-gradient-to-r from-purple-500/50 to-cyan-500/50"
+            className="fixed bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-auto p-[2px] rounded-xl bg-gradient-to-r from-purple-500/50 to-cyan-500/50 z-30"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1 }}
         >
-            <div className="bg-[#0f0f18]/80 backdrop-blur-md p-3 rounded-lg text-xs flex items-center gap-3">
-                <button onClick={() => exportData(appData, 'json')} className="px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 transition-colors">Exportar JSON</button>
-                <button onClick={() => exportData(appData, 'csv')} className="px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 transition-colors">Exportar CSV</button>
-                <button onClick={resetData} className="px-3 py-1 rounded-md bg-pink-500/20 text-pink-300 hover:bg-pink-500/40 transition-colors">Redefinir Dados</button>
+            <div className="bg-[#0f0f18]/90 backdrop-blur-md p-2 sm:p-3 rounded-lg text-xs flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <button onClick={() => exportData(appData, 'json')} className="px-2 sm:px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 transition-colors whitespace-nowrap text-[10px] sm:text-xs">JSON</button>
+                <button onClick={() => exportData(appData, 'csv')} className="px-2 sm:px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 transition-colors whitespace-nowrap text-[10px] sm:text-xs">CSV</button>
+                <button onClick={resetData} className="px-2 sm:px-3 py-1 rounded-md bg-pink-500/20 text-pink-300 hover:bg-pink-500/40 transition-colors whitespace-nowrap text-[10px] sm:text-xs">Resetar</button>
                 <InstallButton />
             </div>
         </motion.div>

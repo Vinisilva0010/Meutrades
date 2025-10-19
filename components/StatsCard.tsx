@@ -29,12 +29,12 @@ export const StatsCard: React.FC<StatsCardProps> = ({ title, value, icon, color,
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
     >
-      <div className="bg-[#0f0f18] rounded-lg p-4 md:p-6 h-full">
+      <div className="bg-[#0f0f18] rounded-lg p-3 sm:p-4 md:p-6 h-full">
         <div className="flex items-center justify-between">
-          <p className="text-sm md:text-base text-gray-400 font-semibold">{title}</p>
-          <div className="text-2xl">{icon}</div>
+          <p className="text-xs sm:text-sm md:text-base text-gray-400 font-semibold">{title}</p>
+          <div className="text-xl sm:text-2xl">{icon}</div>
         </div>
-        <p className={`mt-2 text-2xl md:text-3xl font-bold ${textGlowClasses[color]}`}>{value}</p>
+        <p className={`mt-1.5 sm:mt-2 text-xl sm:text-2xl md:text-3xl font-bold ${textGlowClasses[color]} break-words`}>{value}</p>
       </div>
     </motion.div>
   );

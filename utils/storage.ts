@@ -8,6 +8,35 @@ const defaultData: AppData = {
   journalNotes: "My first journal entry...",
 };
 
+// Função para migrar trades antigos para o novo formato
+const migrateTrade = (trade: any): Trade => {
+  // Se o trade já tem todos os campos novos, retorna como está
+  if (trade.capital !== undefined && trade.leverage !== undefined && trade.stopLoss !== undefined) {
+    return trade as Trade;
+  }
+  
+  // Migração: adiciona valores padrão para campos ausentes
+  const migratedTrade: Trade = {
+    id: trade.id,
+    pair: trade.pair || 'BTC/USDT',
+    type: trade.type === 'Comprar' ? 'Long' : trade.type === 'Vender' ? 'Short' : 'Long',
+    entryPrice: trade.entryPrice || 0,
+    exitPrice: trade.exitPrice || 0,
+    capital: trade.capital || 100, // Valor padrão
+    leverage: trade.leverage || 10, // Alavancagem padrão
+    stopLoss: trade.stopLoss || (trade.type === 'Long' || trade.type === 'Comprar' 
+      ? trade.entryPrice * 0.95 
+      : trade.entryPrice * 1.05), // Stop padrão a 5%
+    result: trade.result || 0,
+    resultPercentage: trade.resultPercentage || 0,
+    strategy: trade.strategy || 'N/D',
+    date: trade.date || new Date().toISOString(),
+    notes: trade.notes || '',
+  };
+  
+  return migratedTrade;
+};
+
 export const loadData = (): AppData => {
   try {
     const serializedData = localStorage.getItem(STORAGE_KEY);
@@ -17,7 +46,12 @@ export const loadData = (): AppData => {
     const data: AppData = JSON.parse(serializedData);
     // Basic validation
     if (Array.isArray(data.trades) && typeof data.journalNotes === 'string') {
-      return data;
+      // Migrar trades antigos para o novo formato
+      const migratedTrades = data.trades.map(migrateTrade);
+      return {
+        ...data,
+        trades: migratedTrades,
+      };
     }
     return defaultData;
   } catch (error) {

@@ -28,10 +28,14 @@
           linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
         background-size: 30px 30px;
       }
-      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar { width: 6px; }
       ::-webkit-scrollbar-track { background: #0a0a0f; }
-      ::-webkit-scrollbar-thumb { background: #9b4dff; border-radius: 4px; border: 2px solid #0a0a0f; }
+      ::-webkit-scrollbar-thumb { background: #9b4dff; border-radius: 4px; }
       ::-webkit-scrollbar-thumb:hover { background: #00FFFF; }
+      
+      @media (max-width: 640px) {
+        ::-webkit-scrollbar { width: 4px; }
+      }
 
       .neon-text-blue {
         text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF, 0 0 15px #00FFFF;
